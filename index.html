@@ -1,1 +1,269 @@
-# web-gth-sach
+html
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BookSpace – Những cuốn sách đáng đọc</title>
+<style>
+  /* ===== MÀU SẮC: muốn đổi màu thì sửa ở đây ===== */
+  :root {
+    --kem: #f5eddc;
+    --xanh: #1f3a4d;
+    --cam: #c2672f;
+    --nau: #8a6a4a;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+  body { margin: 0; background: var(--kem); color: #24303a; font: 17px/1.7 Georgia, "Times New Roman", serif; }
+  h1, h2, h3 { color: var(--xanh); margin: 0; line-height: 1.3; }
+  .wrap { max-width: 1050px; margin: 0 auto; padding: 0 20px; }
+
+  /* ===== NÚT BẤM ===== */
+  .btn { display: inline-block; background: var(--xanh); color: #fff; border: 0; padding: 12px 26px;
+         border-radius: 999px; font-size: 1rem; cursor: pointer; text-decoration: none; transition: .2s; }
+  .btn:hover { background: var(--cam); transform: translateY(-2px); }
+
+  /* ===== HEADER ===== */
+  header { position: sticky; top: 0; background: var(--kem); border-bottom: 1px solid #ddd0b9; z-index: 10; }
+  .nav { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+  .logo { font-size: 1.5rem; font-weight: bold; color: var(--xanh); text-decoration: none; }
+  .logo span { color: var(--cam); }
+  .menu { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; }
+  .menu a { color: #24303a; text-decoration: none; }
+  .menu a:hover { color: var(--cam); }
+  #nutMenu { display: none; background: none; border: 0; font-size: 1.8rem; color: var(--xanh); cursor: pointer; }
+
+  /* ===== GIỚI THIỆU ===== */
+  .hero { text-align: center; padding: 80px 0; }
+  .hero h1 { font-size: clamp(2rem, 6vw, 3.6rem); }
+  .hero p { max-width: 560px; margin: 16px auto 28px; color: #625c50; }
+
+  /* ===== DANH SÁCH SÁCH ===== */
+  section { padding: 60px 0; }
+  .tools { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 32px; }
+  #timKiem { flex: 1 1 240px; padding: 10px 16px; border: 1.5px solid #ddd0b9; border-radius: 999px; font-size: 1rem; }
+  .loc { padding: 8px 16px; border: 1.5px solid #ddd0b9; background: #fff; border-radius: 999px; cursor: pointer; font-size: .95rem; }
+  .loc.dang-chon { background: var(--cam); color: #fff; border-color: var(--cam); }
+  .luoi { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+  .the { background: #fbf6ea; border: 1px solid #ddd0b9; border-radius: 14px; padding: 20px; transition: .25s; }
+  .the:hover { transform: translateY(-6px); box-shadow: 0 12px 28px rgba(31, 58, 77, .18); }
+
+  /* Bìa sách vẽ bằng màu (không cần tải ảnh) */
+  .bia { width: 140px; height: 200px; margin: 0 auto 16px; border-radius: 4px 10px 10px 4px; color: #fff;
+         padding: 16px 14px 16px 20px; display: flex; flex-direction: column; justify-content: space-between;
+         border-left: 10px solid rgba(0, 0, 0, .25); box-shadow: 0 8px 18px rgba(0, 0, 0, .25); }
+  .bia b { font-size: 1.05rem; line-height: 1.3; }
+  .bia small { opacity: .9; }
+  .tacgia { color: var(--nau); margin: 2px 0; }
+  .theloai { display: inline-block; font-size: .85rem; color: var(--cam); border: 1px solid var(--cam); border-radius: 999px; padding: 0 10px; }
+  .sao { color: var(--cam); margin: 6px 0; }
+  .mota { color: #625c50; font-size: .95rem; }
+  .khong-co { grid-column: 1 / -1; text-align: center; color: #625c50; }
+
+  /* ===== VÌ SAO NÊN ĐỌC SÁCH ===== */
+  .vi-sao { background: var(--xanh); color: var(--kem); }
+  .vi-sao h2, .vi-sao h3 { color: var(--kem); }
+  .loi-ich { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; margin-top: 28px; }
+
+  /* ===== FOOTER ===== */
+  footer { padding: 32px 0; text-align: center; color: #625c50; font-size: .95rem; }
+  footer a { color: var(--xanh); margin: 0 8px; }
+
+  /* ===== CỬA SỔ CHI TIẾT (MODAL) ===== */
+  #nen { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, .6); align-items: center; justify-content: center; padding: 16px; z-index: 20; }
+  #nen.mo { display: flex; }
+  .hop { background: #fbf6ea; border-radius: 14px; max-width: 620px; width: 100%; max-height: 90vh; overflow: auto; padding: 28px; position: relative; }
+  #dong { position: absolute; top: 8px; right: 12px; border: 0; background: none; font-size: 2rem; cursor: pointer; color: var(--xanh); }
+  .hop h4 { color: var(--xanh); margin: 16px 0 4px; }
+  .hop p { margin: 0; color: #4a463e; }
+
+  /* ===== ĐIỆN THOẠI ===== */
+  @media (max-width: 700px) {
+    #nutMenu { display: block; }
+    .menu { display: none; position: absolute; top: 64px; left: 0; right: 0; background: var(--kem);
+            flex-direction: column; gap: 0; padding: 8px 20px; border-bottom: 1px solid #ddd0b9; }
+    .menu.mo { display: flex; }
+    .menu a { display: block; padding: 10px 0; }
+    .hero { padding: 50px 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#trangchu">Book<span>Space</span></a>
+    <button id="nutMenu" aria-label="Mở menu">☰</button>
+    <ul class="menu" id="menu">
+      <li><a href="#trangchu">Trang chủ</a></li>
+      <li><a href="#sach">Sách nổi bật</a></li>
+      <li><a href="#vechungtoi">Về chúng tôi</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- ===== GIỚI THIỆU ===== -->
+<div class="hero" id="trangchu">
+  <div class="wrap">
+    <h1>Những cuốn sách đáng đọc</h1>
+    <p>Mỗi cuốn sách là một người thầy lặng lẽ. Hãy chọn một cuốn, mở trang đầu tiên và bắt đầu hành trình của bạn.</p>
+    <a class="btn" href="#sach">Khám phá ngay</a>
+  </div>
+</div>
+
+<!-- ===== DANH SÁCH SÁCH ===== -->
+<section id="sach">
+  <div class="wrap">
+    <h2>Sách nổi bật</h2>
+    <div class="tools">
+      <input id="timKiem" type="search" placeholder="Tìm theo tên sách hoặc tác giả">
+      <div id="boLoc"></div>
+    </div>
+    <div class="luoi" id="danhSach"></div>
+  </div>
+</section>
+
+<!-- ===== VÌ SAO NÊN ĐỌC SÁCH ===== -->
+<section class="vi-sao" id="vechungtoi">
+  <div class="wrap">
+    <h2>Vì sao nên đọc sách?</h2>
+    <div class="loi-ich">
+      <div><h3>Mở rộng kiến thức</h3><p>Sách đưa bạn đến những điều mới mẻ mà cuộc sống hằng ngày khó chạm tới.</p></div>
+      <div><h3>Phát triển tư duy</h3><p>Đọc sách giúp bạn biết đặt câu hỏi và suy nghĩ sâu sắc hơn.</p></div>
+      <div><h3>Nuôi dưỡng cảm xúc</h3><p>Những trang sách hay giúp bạn thấu hiểu người khác và bình yên với chính mình.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <p><b>BookSpace</b> – © 2026 Bảo lưu mọi quyền.</p>
+    <p><a href="https://www.facebook.com" target="_blank">Facebook</a>
+       <a href="https://www.instagram.com" target="_blank">Instagram</a>
+       <a href="https://www.youtube.com" target="_blank">YouTube</a></p>
+  </div>
+</footer>
+
+<!-- ===== MODAL CHI TIẾT ===== -->
+<div id="nen">
+  <div class="hop">
+    <button id="dong" aria-label="Đóng">&times;</button>
+    <div id="noiDung"></div>
+  </div>
+</div>
+
+<script>
+  /* ===== DỮ LIỆU SÁCH: muốn thêm hoặc sửa sách thì sửa ở đây ===== */
+  var sach = [
+    { ten: "Đắc Nhân Tâm", tacGia: "Dale Carnegie", theLoai: "Kỹ năng sống", sao: 5, mau: "#1f3a4d",
+      ngan: "Những nguyên tắc giao tiếp giúp bạn xây dựng các mối quan hệ tích cực, biết lắng nghe và thấu hiểu người khác.",
+      day: "Cuốn sách chia sẻ những nguyên tắc giao tiếp và ứng xử giúp con người xây dựng các mối quan hệ tích cực, biết lắng nghe và thấu hiểu người khác.",
+      baiHoc: "Biết quan tâm chân thành đến người khác và lắng nghe nhiều hơn nói là nền tảng của mọi mối quan hệ tốt." },
+    { ten: "Nhà Giả Kim", tacGia: "Paulo Coelho", theLoai: "Tiểu thuyết", sao: 5, mau: "#b5602b",
+      ngan: "Hành trình theo đuổi ước mơ của một chàng trai trẻ, truyền cảm hứng về lòng can đảm và niềm tin.",
+      day: "Câu chuyện về hành trình theo đuổi ước mơ của một chàng trai trẻ, qua đó truyền cảm hứng về lòng can đảm, niềm tin và việc sống đúng với khát vọng của mình.",
+      baiHoc: "Ước mơ cần được nuôi bằng hành động, và hành trình đôi khi còn quý hơn đích đến." },
+    { ten: "Tuổi Trẻ Đáng Giá Bao Nhiêu", tacGia: "Rosie Nguyễn", theLoai: "Phát triển bản thân", sao: 4, mau: "#3f6b5a",
+      ngan: "Những gợi ý thiết thực cho người trẻ trong việc học tập, trải nghiệm, rèn luyện và định hướng tương lai.",
+      day: "Cuốn sách đưa ra những gợi ý thiết thực dành cho người trẻ trong việc học tập, trải nghiệm, rèn luyện và định hướng tương lai.",
+      baiHoc: "Tuổi trẻ đáng giá khi bạn dám thử, dám sai và không ngừng học hỏi." },
+    { ten: "Muôn Kiếp Nhân Sinh", tacGia: "Nguyên Phong", theLoai: "Tâm linh", sao: 4, mau: "#6e5436",
+      ngan: "Những suy ngẫm về nhân quả, hành trình của con người và cách sống có trách nhiệm hơn.",
+      day: "Tác phẩm mở ra những suy ngẫm về nhân quả, hành trình của con người và cách sống có trách nhiệm hơn với bản thân cũng như cộng đồng.",
+      baiHoc: "Mỗi hành động đều để lại dấu vết, vì vậy hãy sống tử tế và có trách nhiệm với lựa chọn của mình." },
+    { ten: "Tôi Tài Giỏi, Bạn Cũng Thế!", tacGia: "Adam Khoo", theLoai: "Giáo dục", sao: 5, mau: "#8c3f3a",
+      ngan: "Phương pháp học tập, ghi nhớ và quản lý thời gian giúp bạn phát huy năng lực cá nhân.",
+      day: "Cuốn sách cung cấp các phương pháp học tập, ghi nhớ và quản lý thời gian giúp người đọc phát huy năng lực cá nhân.",
+      baiHoc: "Ai cũng có tiềm năng. Có mục tiêu rõ ràng và phương pháp đúng sẽ giúp bạn học tốt hơn." }
+  ];
+
+  var theLoaiDangChon = "Tất cả";
+  var khungDanhSach = document.getElementById("danhSach");
+  var oTimKiem = document.getElementById("timKiem");
+  var khungNen = document.getElementById("nen");
+
+  // Tạo chuỗi ngôi sao, ví dụ 4 sao -> ★★★★☆
+  function veSao(n) { return "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n); }
+
+  // Tạo bìa sách bằng màu
+  function veBia(s) {
+    return '<div class="bia" style="background:' + s.mau + '"><b>' + s.ten + '</b><small>' + s.tacGia + '</small></div>';
+  }
+
+  // Bỏ dấu để tìm kiếm không cần gõ dấu (ví dụ "dac nhan tam")
+  function boDau(t) {
+    return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+  }
+
+  // Vẽ danh sách thẻ sách theo bộ lọc và ô tìm kiếm
+  function hienThi() {
+    var tuKhoa = boDau(oTimKiem.value.trim());
+    var html = "";
+    sach.forEach(function (s, i) {
+      var dungLoai = theLoaiDangChon === "Tất cả" || s.theLoai === theLoaiDangChon;
+      var dungTu = boDau(s.ten).indexOf(tuKhoa) > -1 || boDau(s.tacGia).indexOf(tuKhoa) > -1;
+      if (dungLoai && dungTu) {
+        html += '<article class="the">' + veBia(s) +
+          '<h3>' + s.ten + '</h3>' +
+          '<p class="tacgia">' + s.tacGia + '</p>' +
+          '<span class="theloai">' + s.theLoai + '</span>' +
+          '<div class="sao">' + veSao(s.sao) + '</div>' +
+          '<p class="mota">' + s.ngan + '</p>' +
+          '<br><button class="btn" onclick="moChiTiet(' + i + ')">Xem chi tiết</button></article>';
+      }
+    });
+    khungDanhSach.innerHTML = html || '<p class="khong-co">Không tìm thấy sách phù hợp.</p>';
+  }
+
+  // Tạo các nút lọc thể loại
+  function taoBoLoc() {
+    var dsLoai = ["Tất cả"];
+    sach.forEach(function (s) { if (dsLoai.indexOf(s.theLoai) < 0) dsLoai.push(s.theLoai); });
+    var khung = document.getElementById("boLoc");
+    dsLoai.forEach(function (loai) {
+      var nut = document.createElement("button");
+      nut.className = "loc" + (loai === theLoaiDangChon ? " dang-chon" : "");
+      nut.textContent = loai;
+      nut.onclick = function () {
+        theLoaiDangChon = loai;
+        document.querySelectorAll(".loc").forEach(function (n) { n.classList.remove("dang-chon"); });
+        nut.classList.add("dang-chon");
+        hienThi();
+      };
+      khung.appendChild(nut);
+      khung.appendChild(document.createTextNode(" "));
+    });
+  }
+
+  // Mở và đóng cửa sổ chi tiết
+  function moChiTiet(i) {
+    var s = sach[i];
+    document.getElementById("noiDung").innerHTML = veBia(s) +
+      '<h2>' + s.ten + '</h2>' +
+      '<p class="tacgia">Tác giả: ' + s.tacGia + '</p>' +
+      '<span class="theloai">' + s.theLoai + '</span> <span class="sao">' + veSao(s.sao) + '</span>' +
+      '<h4>Nội dung giới thiệu</h4><p>' + s.day + '</p>' +
+      '<h4>Giá trị và bài học nổi bật</h4><p>' + s.baiHoc + '</p>';
+    khungNen.classList.add("mo");
+  }
+  function dongChiTiet() { khungNen.classList.remove("mo"); }
+
+  document.getElementById("dong").onclick = dongChiTiet;
+  khungNen.onclick = function (e) { if (e.target === khungNen) dongChiTiet(); };       // bấm ra ngoài để đóng
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") dongChiTiet(); }); // phím Esc để đóng
+
+  // Menu trên điện thoại
+  var menu = document.getElementById("menu");
+  document.getElementById("nutMenu").onclick = function () { menu.classList.toggle("mo"); };
+  menu.onclick = function (e) { if (e.target.tagName === "A") menu.classList.remove("mo"); };
+
+  // Chạy khi mở trang
+  oTimKiem.oninput = hienThi;
+  taoBoLoc();
+  hienThi();
+</script>
+</body>
+</html>
